@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fale com minha Assistente</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f2f5;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 { color: #222; margin-bottom: 20px; }
+    p { color: #555; margin-bottom: 24px; }
+    button {
+      padding: 20px 40px;
+      font-size: 20px;
+      background-color: #0072c6;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #005a9c; }
+  </style>
+</head>
+<body>
+  <h1>👋 Olá! Fale com minha assistente</h1>
+  <p>Clique abaixo para abrir o chat em tela cheia:</p>
+  <button id="abrirChat">Abrir Chat</button>
+
+  <script>
+    document.getElementById('abrirChat').addEventListener('click', function() {
+      window.watsonAssistantChatOptions = {
+        integrationID: "6f4c306d-a746-496f-b2c1-0ecf69b69af3", // ID da integração
+        region: "us-south", // Região
+        serviceInstanceID: "99b8a9c7-7e40-4178-965d-4b0ded28035a", // ID da instância
+        onLoad: async (instance) => { 
+          await instance.render();
+          // 🔹 Aqui forçamos o chat a abrir imediatamente
+          instance.openWindow();  
+        }
+      };
+      setTimeout(function(){
+        const t = document.createElement('script');
+        t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+                (window.watsonAssistantChatOptions.clientVersion || 'latest') +
+                "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+      });
+    });
+  </script>
+</body>
+</html>
